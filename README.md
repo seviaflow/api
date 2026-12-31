@@ -34,10 +34,10 @@ API does not require Livewire or `seviaflow/ui`. It is part of the free edition 
 
 This package is in beta and is licensed under the [MIT License](LICENSE). You may use, modify and redistribute it with the license notice. Beta APIs and compatibility may change before a stable release.
 
-Install the beta with Composer:
+For the beta.2 release, install the matching published packages with Composer (once tagged):
 
 ```bash
-composer require seviaflow/api:^0.1@beta
+composer require seviaflow/core:^0.1.0-beta.2 seviaflow/api:^0.1.0-beta.2
 ```
 
 ## Upgrade from the former paid profile
@@ -73,13 +73,16 @@ Resource `enabled`, readable, creatable, updatable, deletable and workflow
 capabilities are applied consistently to routes and OpenAPI discovery. Empty
 write field lists do not expose POST/PATCH operations.
 
+Keep Core as an explicit root requirement: Composer does not inherit dependency
+stability flags. Do not lower the host’s global minimum-stability to dev.
+
 ## Local Checks
 
 For local development against a Core checkout, register a temporary path repository in your Composer root; do not commit it:
 
 ```bash
 composer validate --strict
-composer config repositories.seviaflow-core '{"type":"path","url":"../core","options":{"symlink":true,"versions":{"seviaflow/core":"0.1.x-dev"}}}'
+composer config repositories.seviaflow-core '{"type":"path","url":"../core","options":{"symlink":true,"versions":{"seviaflow/core":"0.1.0-beta.2"}}}'
 composer update
 composer check
 ```
